@@ -215,6 +215,7 @@ func HostPasswordHandler(client *Client, event *Event, nextFunc ActionFunc) Game
 		return storeError
 	}
 
+	log.Printf("HostPasswordHandler: room.HostPassword='%s', event.HostPassword='%s'", room.HostPassword, event.HostPassword)
 	if room.HostPassword == event.HostPassword {
 		gameError := nextFunc(client, event)
 		return gameError

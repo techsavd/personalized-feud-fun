@@ -8,16 +8,16 @@ const handle = app.getRequestHandler();
 let httpsOptions = {};
 var { createServer } = require("http");
 
-const PORT = process.env.PORT || 3000;
+const PORT = 3005;
 app.prepare().then(async () => {
   createServer(httpsOptions, (req, res) => {
-    const logoRgex = /\/rooms\/([A-Z]{4})\/logo.(jpeg|gif|png)/
-    if(logoRgex.test(req.url)) {
-        const matched = req.url.match(logoRgex)
-        fs.readFile(`./public/rooms/${matched[1]}/logo.${matched[2]}`, function(err, data) {
-            res.end(data);
-        });
-    }else{
+    const logoRgex = /\/rooms\/([A-Z]{4})\/logo.(jpeg|gif|png)/;
+    if (logoRgex.test(req.url)) {
+      const matched = req.url.match(logoRgex);
+      fs.readFile(`./public/rooms/${matched[1]}/logo.${matched[2]}`, function (err, data) {
+        res.end(data);
+      });
+    } else {
       const parsedUrl = parse(req.url, true);
       handle(req, res, parsedUrl);
     }

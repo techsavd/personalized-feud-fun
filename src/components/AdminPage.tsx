@@ -21,10 +21,8 @@ interface AdminPageProps {
   hostPassword: string;
 }
 
-export default function AdminPage({ ws, game, setGame, room, quitGame, playerId }: AdminPageProps) {
+export default function AdminPage({ ws, game, setGame, room, quitGame, playerId, hostPassword }: AdminPageProps) {
   const { i18n, t } = useTranslation();
-
-  const { hostPassword } = useContext(GameContext);
 
   const [pointsGiven, setPointsGiven] = useState({
     state: false,
@@ -41,7 +39,10 @@ export default function AdminPage({ ws, game, setGame, room, quitGame, playerId 
 
   function send(data: any) {
     console.debug("Sending", data);
-    ws.current.send(JSON.stringify({ ...data, room, id: playerId, hostPassword: hostPassword }));
+    console.debug("hostPassword from context:", hostPassword);
+    const message = { ...data, room, id: playerId, hostPassword: hostPassword };
+    console.debug("Full WebSocket message:", message);
+    ws.current.send(JSON.stringify(message));
   }
 
   const handleMessage = (evt: MessageEvent) => {

@@ -33,7 +33,8 @@
     "parse-locales": "i18next-scanner --config ./i18n/i18next-scanner.config.js",
     "lint": "next lint",
     "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,css}\"",
-    "prepare": "husky install"
+    "prepare": "husky install",
+    "test:e2e": "playwright test -c e2e/playwright.config.ts"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
